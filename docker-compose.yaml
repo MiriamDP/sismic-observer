@@ -165,7 +165,7 @@ services:
       retries: 12
       start_period: 10s
     volumes:
-      - ../sismic-panel/public/datos/paises.geojson:/app/data/paises.geojson:ro
+      - ./public/datos/paises.geojson:/app/data/paises.geojson:ro
   consumer-replay:
     build: ./consumer
     environment:
@@ -193,7 +193,7 @@ services:
       retries: 12
       start_period: 10s
     volumes:
-      - ../sismic-panel/public/datos/paises.geojson:/app/data/paises.geojson:ro
+      - ./public/datos/paises.geojson:/app/data/paises.geojson:ro
     deploy:
      replicas: 3
 
