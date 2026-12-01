@@ -64,42 +64,6 @@ services:
       timeout: 3s
       retries: 12
       start_period: 10s
-
-  producer-live:
-    # enviara los mensajes a kafka desde el puerto 19092
-    build: ./producer # docker compstruira una imagen usando los archivos de este directorio
-    environment:
-      KAFKA_BOOTSTRAP: kafka:19092
-      KAFKA_TOPIC: earthquakes-live # nombre del topic al que enviara
-      DATABASE_URL: postgresql://${POSTGRES_USER}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB}
-      USGS_URL: https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/all_day.geojson
-      POLL_INTERVAL: 60
-      SOURCE: USGS
-      MODE: live
-      HTTP_TIMEOUT: 30
-      MAX_RETRIES: 5
-      PORT: 8082
-    depends_on:
-      kafka: # servicio del que depende
-        condition: service_healthy
-      postgres:
-        condition: service_healthy
-    restart: unless-stopped # docker intentara reiniciarlo si termina inesperadamente, no se reinicia a no ser que lo paremos nosotros explicitamente
-    healthcheck: # comprueba un endpoint especifico del productor
-      test:
-          [
-            "CMD",
-            "python",
-            "-c",
-            "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8082/health')",
-          ]
-      interval: 5s
-      timeout: 3s
-      retries: 12
-      start_period: 10s
-    ports:
-      - 8082:8082
-  
   
   producer-replay:
     # enviara los mensajes a kafka desde el puerto 19092
@@ -137,35 +101,6 @@ services:
       - 8083:8083
   
   
-  
-  consumer-live:
-    build: ./consumer
-    environment:
-      KAFKA_BOOTSTRAP: kafka:19092
-      KAFKA_TOPIC: earthquakes-live
-      KAFKA_GROUP: earthquake-live-processor
-      DATABASE_URL: postgresql://${POSTGRES_USER}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB}
-      GEOJSON_PATH: /app/data/paises.geojson
-    depends_on: #depende tanto de kafka como de la base de datos ya que si esta no esta disponible no tiene donde volcar los datos
-      kafka:
-        condition: service_healthy
-      postgres:
-        condition: service_healthy 
-    restart: unless-stopped
-    healthcheck:
-      test:
-          [
-            "CMD",
-            "python",
-            "-c",
-            "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8081/health')",
-          ]
-      interval: 5s
-      timeout: 3s
-      retries: 12
-      start_period: 10s
-    volumes:
-      - ./public/datos/paises.geojson:/app/data/paises.geojson:ro
   consumer-replay:
     build: ./consumer
     environment:
@@ -202,7 +137,7 @@ services:
     environment:
       DATABASE_URL: postgresql://${POSTGRES_USER}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB}
       HISTORICAL_IMPORT_ENABLED: "true"
-      HISTORICAL_IMPORT_START_DATE: "2025-01-01" #puede tardar hasta 15min
+      HISTORICAL_IMPORT_START_DATE: "2024-01-01" #puede tardar hasta 15min
       HISTORICAL_IMPORT_MIN_MAGNITUDE: ""
       KAFKA_BOOTSTRAP: kafka:19092
       KAFKA_TOPIC: earthquakes-replay
