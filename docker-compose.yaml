@@ -143,7 +143,7 @@ services:
       KAFKA_TOPIC: earthquakes-replay
       REPLAY_PRODUCER_URL: http://producer-replay:8083
     ports:
-      - "127.0.0.1:8000:8000"
+      - "8000:8000"
     depends_on:
       postgres:
         condition: service_healthy
@@ -172,7 +172,7 @@ services:
       PGADMIN_DEFAULT_EMAIL: ${PGADMIN_EMAIL}
       PGADMIN_DEFAULT_PASSWORD: ${PGADMIN_PASSWORD}
     ports:
-      - "127.0.0.1:5050:80"
+      - "5050:80"
     depends_on:
       postgres:
         condition: service_healthy
@@ -185,7 +185,7 @@ services:
     environment:
       DATABASE_URL: postgresql://${POSTGRES_USER}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB}
     ports:
-      - "127.0.0.1:8888:8888"
+      - "8888:8888"
     volumes:
       - ./notebooks:/workspace
     depends_on:
