@@ -235,6 +235,21 @@ El notebook satisface el análisis de varias dimensiones de calidad y conserva s
 - El Compose actual habilita importacion historica automatica y fija su inicio en 2025-01-01. Ajusta el umbral si necesitas limitar volumen y mantener comparaciones con filtros equivalentes.
 - El codigo CORS de la API permite actualmente el origen `http://localhost:4200`; CORS no constituye autenticacion. No publiques credenciales ni tokens, ni expongas directamente el broker o la base de datos.
 
+# Dashboard
+En la rama principal se encuentra el notebook de generación del dashboard y su archivo html. Para trabajar más comodamente si se quiere analizar solo el dashboard se recomienda hacerlo en la rama feature/cuadro-mando, esta rama tiene preparado el docker compose para cargar automaticamente sin necesidad de la api los datos desde 2024 ademas no incluye los productores y consumidores de live para aligerar el peso a la hora de desplegarlo.
+
+Para cambiar a la rama
+```powershell
+git fetch origin
+git switch feature/cuadro-mando
+```
+
+Para volver a la rama principal:
+
+```powershell
+git switch main
+```
+
 ## Mapa del repositorio
 
 ```text
@@ -243,6 +258,7 @@ consumer/app/        validacion, transformacion, geografia y persistencia
 database/init.sql    esquema inicial del productor y consumidor
 notebooks/           JupyterLab y notebooks para analisis de datos
 producer/            productores Python live y replay, estado y publicacion Kafka
+docs/                archivo index.html para el despliegue en GitHub Pages del dashboard
 docker-compose.yaml  servicios, red, healthchecks y volumenes
 .env.example         plantilla de variables locales
 REQUERIMIENTOS.md    enunciado y criterios de entrega
